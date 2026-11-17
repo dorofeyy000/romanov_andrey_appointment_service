@@ -1,0 +1,153 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "slots: ожидаемый HTTP-статус": {
+                "name": "slots: ожидаемый HTTP-статус",
+                "path": "::slots: ожидаемый HTTP-статус",
+                "id": "c33f82bcada5c33bbc2380ddfdf842a6",
+                "passes": 3830,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "http_req_connecting": {
+            "avg": 0.005432106499608457,
+            "min": 0,
+            "med": 0,
+            "max": 4.5143,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_waiting": {
+            "med": 91.4973,
+            "max": 644.2447,
+            "p(90)": 196.6984,
+            "p(95)": 243.8244,
+            "avg": 103.20106027146957,
+            "min": 3.5139
+        },
+        "iterations": {
+            "count": 3830,
+            "rate": 126.20909507620787
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 3831,
+            "value": 0
+        },
+        "http_req_receiving": {
+            "max": 27.745,
+            "p(90)": 2.5431,
+            "p(95)": 3.76555,
+            "avg": 1.0766164708953296,
+            "min": 0,
+            "med": 0.5794
+        },
+        "http_req_duration": {
+            "p(95)": 245.20415,
+            "avg": 104.29889243017503,
+            "min": 4.5132,
+            "med": 92.3782,
+            "max": 644.2447,
+            "p(90)": 199.5302
+        },
+        "data_sent": {
+            "count": 498074,
+            "rate": 16412.916141249912
+        },
+        "http_req_failed{phase:load}": {
+            "passes": 0,
+            "fails": 3830,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 3831,
+            "rate": 126.24204784254631
+        },
+        "data_received": {
+            "rate": 830736.3725012869,
+            "count": 25209913
+        },
+        "vus": {
+            "value": 9,
+            "min": 0,
+            "max": 30
+        },
+        "checks": {
+            "passes": 3830,
+            "fails": 0,
+            "value": 1
+        },
+        "vus_max": {
+            "value": 41,
+            "min": 24,
+            "max": 41
+        },
+        "http_req_blocked": {
+            "avg": 0.011313312451057168,
+            "min": 0,
+            "med": 0,
+            "max": 5.0191,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_duration{phase:load}": {
+            "avg": 104.32494613577038,
+            "min": 20.1941,
+            "med": 92.38655,
+            "max": 644.2447,
+            "p(90)": 199.56122999999997,
+            "p(95)": 245.2215049999999,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "dropped_iterations": {
+            "count": 11,
+            "rate": 0.36248042972279026
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 4.5132,
+            "med": 92.3782,
+            "max": 644.2447,
+            "p(90)": 199.5302,
+            "p(95)": 245.20415,
+            "avg": 104.29889243017503
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "max": 14.5345,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.021215687809971292
+        },
+        "iteration_duration": {
+            "p(90)": 200.43323999999998,
+            "p(95)": 245.2030049999999,
+            "avg": 104.67440041775423,
+            "min": 20.1926,
+            "med": 92.7534,
+            "max": 644.1962
+        }
+    },
+    "setup_data": {
+        "sessionCookie": "1"
+    }
+}

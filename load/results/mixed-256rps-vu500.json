@@ -1,0 +1,206 @@
+{
+    "metrics": {
+        "checks": {
+            "passes": 50,
+            "fails": 40,
+            "value": 0.5555555555555556
+        },
+        "expected_business_refusals": {
+            "count": 2,
+            "rate": 0.056462512262669566
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_failed": {
+            "passes": 40,
+            "fails": 51,
+            "value": 0.43956043956043955
+        },
+        "vus": {
+            "value": 422,
+            "min": 0,
+            "max": 476
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 9435.043139215688,
+            "min": 6.137,
+            "med": 245.9607,
+            "max": 31748.3694,
+            "p(90)": 31720.9211,
+            "p(95)": 31733.4064
+        },
+        "iteration_duration": {
+            "avg": 19015.540215555557,
+            "min": 12.9162,
+            "med": 30399.870600000002,
+            "max": 31745.2361,
+            "p(90)": 31658.11602,
+            "p(95)": 31720.85628
+        },
+        "http_req_connecting": {
+            "p(95)": 1.0791,
+            "avg": 0.3917725274725276,
+            "min": 0,
+            "med": 0.4005,
+            "max": 2.5109,
+            "p(90)": 1.0068
+        },
+        "data_received": {
+            "count": 249433,
+            "rate": 7041.806910607229
+        },
+        "iterations": {
+            "count": 90,
+            "rate": 2.5408130518201304
+        },
+        "dropped_iterations": {
+            "count": 7169,
+            "rate": 202.38987520553906
+        },
+        "http_req_duration": {
+            "avg": 18808.20354065933,
+            "min": 6.137,
+            "med": 30387.5906,
+            "max": 31748.3694,
+            "p(90)": 31660.4945,
+            "p(95)": 31724.1673
+        },
+        "http_req_duration{phase:load}": {
+            "p(90)": 31660.4945,
+            "p(95)": 31724.49192,
+            "avg": 19017.115391111103,
+            "min": 11.9114,
+            "med": 30402.82965,
+            "max": 31748.3694,
+            "thresholds": {
+                "p(95)<500": true
+            }
+        },
+        "http_req_failed{phase:load}": {
+            "passes": 40,
+            "fails": 50,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 0.4444444444444444
+        },
+        "http_reqs": {
+            "count": 91,
+            "rate": 2.569044307951465
+        },
+        "http_req_receiving": {
+            "avg": 74.1772912087912,
+            "min": 0,
+            "med": 0.9998,
+            "max": 1102.3032,
+            "p(90)": 6.8263,
+            "p(95)": 1101.1448500000001
+        },
+        "data_sent": {
+            "count": 68577,
+            "rate": 1936.0148517185453
+        },
+        "http_req_sending": {
+            "p(90)": 0,
+            "p(95)": 0.25305,
+            "avg": 0.03915054945054945,
+            "min": 0,
+            "med": 0,
+            "max": 1.0065
+        },
+        "http_req_waiting": {
+            "avg": 18733.9870989011,
+            "min": 4.623,
+            "med": 30387.1457,
+            "max": 31746.3592,
+            "p(90)": 31426.557,
+            "p(95)": 31723.45
+        },
+        "vus_max": {
+            "min": 24,
+            "max": 478,
+            "value": 478
+        },
+        "http_req_blocked": {
+            "avg": 0.4529197802197803,
+            "min": 0,
+            "med": 0.5051,
+            "max": 2.5109,
+            "p(90)": 1.0077,
+            "p(95)": 1.3367
+        }
+    },
+    "setup_data": {
+        "sessionCookie": "1"
+    },
+    "root_group": {
+        "checks": {
+            "specialists: ожидаемый HTTP-статус": {
+                "path": "::specialists: ожидаемый HTTP-статус",
+                "id": "5662601f61c0d1f5e9391249f352d243",
+                "passes": 3,
+                "fails": 2,
+                "name": "specialists: ожидаемый HTTP-статус"
+            },
+            "create_appointment: ожидаемый HTTP-статус": {
+                "name": "create_appointment: ожидаемый HTTP-статус",
+                "path": "::create_appointment: ожидаемый HTTP-статус",
+                "id": "6859650fde8b75ffaa9b60dc309be68d",
+                "passes": 4,
+                "fails": 4
+            },
+            "slots: ожидаемый HTTP-статус": {
+                "name": "slots: ожидаемый HTTP-статус",
+                "path": "::slots: ожидаемый HTTP-статус",
+                "id": "c33f82bcada5c33bbc2380ddfdf842a6",
+                "passes": 17,
+                "fails": 13
+            },
+            "appointments_list: ожидаемый HTTP-статус": {
+                "passes": 7,
+                "fails": 9,
+                "name": "appointments_list: ожидаемый HTTP-статус",
+                "path": "::appointments_list: ожидаемый HTTP-статус",
+                "id": "79836d1bea34ec1dcbaabd5855af31a9"
+            },
+            "appointment_detail: ожидаемый HTTP-статус": {
+                "name": "appointment_detail: ожидаемый HTTP-статус",
+                "path": "::appointment_detail: ожидаемый HTTP-статус",
+                "id": "ce2ff6599d0e657cc286e0ff9303d6de",
+                "passes": 7,
+                "fails": 5
+            },
+            "cancel_appointment: ожидаемый HTTP-статус": {
+                "fails": 0,
+                "name": "cancel_appointment: ожидаемый HTTP-статус",
+                "path": "::cancel_appointment: ожидаемый HTTP-статус",
+                "id": "38153789885c49ef0ecc3ab0badfb866",
+                "passes": 5
+            },
+            "services: ожидаемый HTTP-статус": {
+                "name": "services: ожидаемый HTTP-статус",
+                "path": "::services: ожидаемый HTTP-статус",
+                "id": "32776795434d03351c3d8286e52113e7",
+                "passes": 6,
+                "fails": 3
+            },
+            "summary: ожидаемый HTTP-статус": {
+                "name": "summary: ожидаемый HTTP-статус",
+                "path": "::summary: ожидаемый HTTP-статус",
+                "id": "28dbb1e305b5994cbbb39435bc30069b",
+                "passes": 1,
+                "fails": 4
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

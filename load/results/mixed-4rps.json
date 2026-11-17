@@ -1,0 +1,198 @@
+{
+    "metrics": {
+        "http_req_duration": {
+            "max": 154.1398,
+            "p(90)": 52.0038,
+            "p(95)": 54.2023,
+            "avg": 30.58856033057851,
+            "min": 3.1253,
+            "med": 29.3961
+        },
+        "http_req_blocked": {
+            "avg": 0.3629809917355371,
+            "min": 0,
+            "med": 0.5195,
+            "max": 1.0429,
+            "p(90)": 0.5416,
+            "p(95)": 0.5781
+        },
+        "checks": {
+            "passes": 120,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 54.2023,
+            "avg": 30.58856033057851,
+            "min": 3.1253,
+            "med": 29.3961,
+            "max": 154.1398,
+            "p(90)": 52.0038
+        },
+        "data_sent": {
+            "count": 16055,
+            "rate": 532.4673500589105
+        },
+        "http_req_failed{phase:load}": {
+            "fails": 120,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.3629809917355371,
+            "min": 0,
+            "med": 0.5195,
+            "max": 1.0429,
+            "p(90)": 0.5416,
+            "p(95)": 0.5781
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "http_req_duration{phase:load}": {
+            "p(90)": 52.068090000000005,
+            "p(95)": 54.20947,
+            "avg": 30.817317499999998,
+            "min": 3.1253,
+            "med": 29.41935,
+            "max": 154.1398,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "vus_max": {
+            "value": 40,
+            "min": 24,
+            "max": 40
+        },
+        "data_received": {
+            "count": 690199,
+            "rate": 22890.59062867082
+        },
+        "iterations": {
+            "count": 120,
+            "rate": 3.979824478795968
+        },
+        "http_req_waiting": {
+            "avg": 30.341970247933876,
+            "min": 3.1253,
+            "med": 29.333,
+            "max": 154.1398,
+            "p(90)": 51.9525,
+            "p(95)": 53.7187
+        },
+        "http_req_receiving": {
+            "avg": 0.24659008264462812,
+            "min": 0,
+            "med": 0,
+            "max": 0.9969,
+            "p(90)": 0.7813,
+            "p(95)": 0.8684
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "http_reqs": {
+            "count": 121,
+            "rate": 4.012989682785935
+        },
+        "iteration_duration": {
+            "avg": 31.249391666666668,
+            "min": 3.6551,
+            "med": 29.683500000000002,
+            "max": 154.1385,
+            "p(90)": 52.95073,
+            "p(95)": 54.551584999999996
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 121,
+            "value": 0
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        }
+    },
+    "setup_data": {
+        "sessionCookie": "1"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "cancel_appointment: ожидаемый HTTP-статус": {
+                "name": "cancel_appointment: ожидаемый HTTP-статус",
+                "path": "::cancel_appointment: ожидаемый HTTP-статус",
+                "id": "38153789885c49ef0ecc3ab0badfb866",
+                "passes": 8,
+                "fails": 0
+            },
+            "services: ожидаемый HTTP-статус": {
+                "name": "services: ожидаемый HTTP-статус",
+                "path": "::services: ожидаемый HTTP-статус",
+                "id": "32776795434d03351c3d8286e52113e7",
+                "passes": 12,
+                "fails": 0
+            },
+            "summary: ожидаемый HTTP-статус": {
+                "passes": 7,
+                "fails": 0,
+                "name": "summary: ожидаемый HTTP-статус",
+                "path": "::summary: ожидаемый HTTP-статус",
+                "id": "28dbb1e305b5994cbbb39435bc30069b"
+            },
+            "slots: ожидаемый HTTP-статус": {
+                "passes": 44,
+                "fails": 0,
+                "name": "slots: ожидаемый HTTP-статус",
+                "path": "::slots: ожидаемый HTTP-статус",
+                "id": "c33f82bcada5c33bbc2380ddfdf842a6"
+            },
+            "appointments_list: ожидаемый HTTP-статус": {
+                "fails": 0,
+                "name": "appointments_list: ожидаемый HTTP-статус",
+                "path": "::appointments_list: ожидаемый HTTP-статус",
+                "id": "79836d1bea34ec1dcbaabd5855af31a9",
+                "passes": 27
+            },
+            "specialists: ожидаемый HTTP-статус": {
+                "name": "specialists: ожидаемый HTTP-статус",
+                "path": "::specialists: ожидаемый HTTP-статус",
+                "id": "5662601f61c0d1f5e9391249f352d243",
+                "passes": 5,
+                "fails": 0
+            },
+            "appointment_detail: ожидаемый HTTP-статус": {
+                "name": "appointment_detail: ожидаемый HTTP-статус",
+                "path": "::appointment_detail: ожидаемый HTTP-статус",
+                "id": "ce2ff6599d0e657cc286e0ff9303d6de",
+                "passes": 8,
+                "fails": 0
+            },
+            "create_appointment: ожидаемый HTTP-статус": {
+                "name": "create_appointment: ожидаемый HTTP-статус",
+                "path": "::create_appointment: ожидаемый HTTP-статус",
+                "id": "6859650fde8b75ffaa9b60dc309be68d",
+                "passes": 9,
+                "fails": 0
+            }
+        }
+    }
+}

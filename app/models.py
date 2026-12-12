@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
@@ -43,7 +43,6 @@ class Slot(Base):
 
     specialist=relationship("Specialist",back_populates="slots")
     service=relationship("Service",back_populates="slots")
-    appointment=relationship("Appointment",back_populates="slot",uselist=False)
 
 class Appointment(Base):
     __tablename__="appointments"
@@ -52,7 +51,7 @@ class Appointment(Base):
     user_id: Mapped[int]=mapped_column(ForeignKey("users.id"))
     specialist_id: Mapped[int]=mapped_column(ForeignKey("specialists.id"))
     service_id: Mapped[int]=mapped_column(ForeignKey("services.id"))
-    slot_id: Mapped[int]=mapped_column(ForeignKey("slots.id"),unique=True)
+    slot_id: Mapped[int]=mapped_column(ForeignKey("slots.id"))
     status: Mapped[str]=mapped_column(String(30),default="booked")
     created_at: Mapped[datetime]=mapped_column(DateTime,default=datetime.utcnow)
     cancelled_at: Mapped[datetime|None]=mapped_column(DateTime,nullable=True)
@@ -60,4 +59,18 @@ class Appointment(Base):
     user=relationship("User")
     specialist=relationship("Specialist",back_populates="appointments")
     service=relationship("Service",back_populates="appointments")
-    slot=relationship("Slot",back_populates="appointment")
+    slot=relationship("Slot")
+
+
+slot_schedule_index = Index("ix_slots_available_start", Slot.is_available, Slot.start_at)
+slot_filtered_schedule_index = Index(
+    "ix_slots_specialist_service_available_start",
+    Slot.specialist_id, Slot.service_id, Slot.is_available, Slot.start_at,
+)
+active_appointment_index = Index(
+    "uq_appointments_booked_slot",
+    Appointment.slot_id,
+    unique=True,
+    postgresql_where=Appointment.status == "booked",
+    sqlite_where=Appointment.status == "booked",
+)

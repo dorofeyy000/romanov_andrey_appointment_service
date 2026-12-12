@@ -94,9 +94,7 @@ def cancel(
     if not item or item.user_id!=user.id:
         raise HTTPException(status_code=404,detail="Запись не найдена")
 
-    if item.status=="cancelled":
-        raise HTTPException(status_code=409,detail="Запись уже отменена")
-
-    item=cancel_appointment(db,item)
-
-    return appointment_dict(item)
+    try:
+        return appointment_dict(cancel_appointment(db,item))
+    except ValueError as exc:
+        raise HTTPException(status_code=409,detail=str(exc)) from exc

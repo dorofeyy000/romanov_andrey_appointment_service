@@ -32,7 +32,7 @@
 Перед каждым отдельным запуском k6 выполняйте из корня проекта:
 
 ```powershell
-python scripts/seed_working.py
+python -m scripts.seed_working
 python load/prepare_data.py
 ```
 
@@ -70,7 +70,7 @@ k6 run -e MODE=heavy -e RATE=1 -e DURATION=30s --summary-export=load/results/hea
 - `RATE` — целое число итераций/запросов в секунду;
 - `DURATION` — длительность одной ступени, по методичке `30s`;
 - `BASE_URL` — адрес сервера, по умолчанию `http://127.0.0.1:8000`;
-- `USERNAME` и `PASSWORD` — учётная запись для входа, по умолчанию `demo` / `demo`;
+- `USERNAME` и `PASSWORD` — учётная запись для входа. На Windows явно укажите `-e USERNAME=demo -e PASSWORD=demo`, поскольку система задаёт свою переменную `USERNAME`;
 - `PREALLOCATED_VUS` и `MAX_VUS` — начальное и максимальное число виртуальных пользователей.
 
 ## Что сохранять в отчёт

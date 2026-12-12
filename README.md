@@ -20,8 +20,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
-python scripts/init_db.py
-python scripts/seed_small.py
+python -m scripts.init_db
+python -m scripts.seed_small
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -32,7 +32,7 @@ uvicorn app.main:app --reload --port 8000
 ## Рабочее наполнение
 
 ```text
-python scripts/seed_working.py
+python -m scripts.seed_working
 ```
 
 Рабочее наполнение создаёт 200000 слотов. Ориентир методички для варианта 3 — 200000 слотов и 50000–100000 записей.
@@ -51,28 +51,36 @@ pytest -q
 | POST /api/auth/logout | — | status | — |
 | GET /api/specialists | — | список специалистов | 401 |
 | GET /api/services | — | список услуг | 401 |
-| GET /api/slots | specialist_id, service_id, available, limit | список слотов | 401 |
+| GET /api/slots | specialist_id, service_id, available, limit, from_date, to_date | список слотов, обе даты включены | 401, 422 |
 | GET /api/appointments | page, size, status | items, total | 401, 422 |
 | GET /api/appointments/{id} | id | запись | 401, 404 |
 | POST /api/appointments | specialist_id, service_id, slot_id | созданная запись | 401, 409, 422 |
 | POST /api/appointments/{id}/cancel | id | обновлённая запись | 401, 404, 409 |
 | GET /api/summary | — | сводные показатели | 401 |
 
-## Три обязательных экрана
+## Экраны
 
-В минимальном клиенте предусмотрены:
-1. список доступных слотов;
-2. просмотр собственных записей;
-3. сводка.
+1. Расписание и запись на свободный слот.
+2. Список записей.
+3. Карточка записи.
+4. Сводка.
 
 ## Префикс
 
 В работе используется префикс `romanov_andrey`.
 
-## Ограничения первого задания
-
-В первой версии не используются дополнительные индексы сверх первичных и внешних ключей, кеширование, очереди сообщений и фоновая обработка.
-
 ## Нагрузочное тестирование (ДЗ №2)
 
 Инструкция по запуску: [load/README.md](load/README.md)
+
+## Кеширование расписания (ДЗ №3)
+
+Установите зависимости и запустите `python -m scripts.init_db` для новой или существующей базы.
+Для кеша запустите Redis и задайте `REDIS_URL=redis://127.0.0.1:6379/0` в `.env`.
+Пример локального запуска Redis: `docker run --rm -p 127.0.0.1:6379:6379 redis:7-alpine`.
+Пустой `REDIS_URL` оставляет чтение напрямую из PostgreSQL.
+
+Ключ Redis включает специалиста, услугу, даты, признак доступности, лимит и версию расписания.
+При изменении слотов PostgreSQL обновляет версию в той же транзакции. Старые ключи истекают через 90 с.
+С авторизованным пользователем приложение читает версию одним запросом.
+При недоступности Redis расписание читается из PostgreSQL.

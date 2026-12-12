@@ -57,3 +57,24 @@ nav{
 pre{
     white-space:pre-wrap;
 }
+
+#scheduleFilters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+#scheduleBooking:not(:empty) {
+    margin: 12px 0;
+    padding: 8px 12px;
+    background: #e8f1fa;
+    border-radius: 8px;
+}
+
+.schedule-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}

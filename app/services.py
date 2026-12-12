@@ -1,8 +1,11 @@
-from sqlalchemy import and_
+from datetime import datetime
+
 from sqlalchemy.orm import Session
-from app.models import Appointment,Slot
+from app.models import Appointment, Slot, Specialist
 
 def book_slot(db:Session,user_id:int,specialist_id:int,service_id:int,slot_id:int):
+    # Serialize overlapping bookings for the same specialist.
+    db.get(Specialist, specialist_id, with_for_update={"key_share": True})
     slot=db.get(Slot,slot_id)
 
     if not slot:
@@ -45,8 +48,13 @@ def book_slot(db:Session,user_id:int,specialist_id:int,service_id:int,slot_id:in
     return appointment
 
 def cancel_appointment(db:Session,appointment:Appointment):
+    db.get(Specialist, appointment.specialist_id, with_for_update={"key_share": True})
+    db.refresh(appointment)
+    if appointment.status == "cancelled":
+        raise ValueError("Запись уже отменена")
+
     appointment.status="cancelled"
-    appointment.cancelled_at=__import__("datetime").datetime.now()
+    appointment.cancelled_at=datetime.now()
     appointment.slot.is_available=True
 
     db.commit()

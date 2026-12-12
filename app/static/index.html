@@ -23,11 +23,24 @@
 <div id="content" class="hidden">
 
 <nav>
+<button onclick="showScreen('scheduleScreen')">Расписание</button>
 <button onclick="showScreen('listScreen')">Список записей</button>
 <button onclick="showScreen('cardScreen')">Карточка записи</button>
 <button onclick="showScreen('summaryScreen')">Сводка</button>
 <button onclick="logout()">Выйти</button>
 </nav>
+
+<section id="scheduleScreen" class="screen hidden">
+<h2>Свободное время</h2>
+<form id="scheduleFilters" class="filters">
+<label>Специалист <select id="scheduleSpecialist" required></select></label>
+<label>Услуга <select id="scheduleService" required></select></label>
+<label>Дата <input id="scheduleDate" type="date" required></label>
+<button type="submit">Показать</button>
+</form>
+<div id="scheduleBooking" aria-live="polite"></div>
+<div id="scheduleSlots" aria-live="polite"></div>
+</section>
 
 <section id="listScreen" class="screen">
 <h2>Список записей</h2>
